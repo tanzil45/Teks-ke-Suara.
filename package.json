@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+    "build": "node -e \"const fs = require('fs'); if (fs.existsSync('Src')) fs.renameSync('Src', 'src'); if (fs.existsSync('src/Main.tsx')) fs.renameSync('src/Main.tsx', 'src/main.tsx'); if (fs.existsSync('src/Index.css')) fs.renameSync('src/Index.css', 'src/index.css');\" && vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
     "start": "node dist/server.cjs",
     "lint": "tsc --noEmit"
   },
